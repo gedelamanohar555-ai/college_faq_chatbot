@@ -29,6 +29,7 @@ from flask import (
 from config import (
     ADMIN_HOST,
     ADMIN_PORT,
+    BASE_DIR,
     FALLBACK_MESSAGE,
     FLASK_SECRET_KEY,
     PRIVACY_WARNING,
@@ -49,10 +50,25 @@ from faq_store import (
 from privacy import check_for_pii
 from semantic_engine import SemanticFAQEngine
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    template_folder=str(BASE_DIR / "templates"),
+    static_folder=str(BASE_DIR / "static"),
+)
 app.secret_key = FLASK_SECRET_KEY
 
 engine = SemanticFAQEngine()
+
+
+@app.route("/api/health")
+def api_health():
+    return jsonify(
+        {
+            "ok": True,
+            "faqs": len(load_faqs()),
+            "backend": engine.backend_name,
+        }
+    )
 
 
 def login_required(view_func):

@@ -4,16 +4,33 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from dotenv import load_dotenv
+
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    def load_dotenv(*_args, **_kwargs) -> bool:  # type: ignore[misc]
+        return False
 
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
-IS_VERCEL = bool(os.getenv("VERCEL"))
+IS_VERCEL = bool(
+    os.getenv("VERCEL")
+    or os.getenv("VERCEL_ENV")
+    or os.getenv("AWS_LAMBDA_FUNCTION_NAME")
+)
 SOURCE_FAQS_PATH = BASE_DIR / "data" / "faqs.json"
 
-DATA_DIR = Path("/tmp/college_faq_data") if IS_VERCEL else (BASE_DIR / "data")
-DATA_DIR.mkdir(parents=True, exist_ok=True)
+if IS_VERCEL:
+    DATA_DIR = Path("/tmp/college_faq_data")
+else:
+    DATA_DIR = BASE_DIR / "data"
+
+try:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+except OSError:
+    DATA_DIR = Path("/tmp/college_faq_data")
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 FAQS_PATH = DATA_DIR / "faqs.json"
 CACHE_NPZ_PATH = DATA_DIR / "embeddings_cache.npz"

@@ -35,9 +35,9 @@ if not exist ".env" (
     echo [2/4] .env file already exists.
 )
 
-echo [3/4] Installing dependencies from requirements.txt...
+echo [3/4] Installing dependencies from requirements-full.txt...
 ".venv\Scripts\python.exe" -m pip install --upgrade pip
-".venv\Scripts\python.exe" -m pip install -r requirements.txt
+".venv\Scripts\python.exe" -m pip install -r requirements-full.txt
 if errorlevel 1 (
     echo [ERROR] Failed to install dependencies.
     pause

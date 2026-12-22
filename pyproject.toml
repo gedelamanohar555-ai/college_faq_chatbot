@@ -1,0 +1,8 @@
+[project]
+name = "college-faq-chatbot"
+version = "1.0.0"
+description = "24/7 College FAQ Chatbot (Browser PWA, Staff Admin Portal, Multilingual Embeddings, Privacy Filter)"
+requires-python = ">=3.10"
+
+[tool.vercel]
+entrypoint = "admin_app:app"

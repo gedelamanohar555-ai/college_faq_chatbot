@@ -1,0 +1,6 @@
+# Full local / Docker / Render dependencies (neural multilingual embeddings + Telegram bot)
+flask>=3.0.0
+python-dotenv>=1.0.1
+numpy>=1.26.0
+sentence-transformers>=3.0.0
+python-telegram-bot>=21.0

@@ -16,7 +16,13 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List
 
-from config import FAQS_PATH, FEEDBACK_PATH, LOG_UNANSWERED_QUERIES, UNANSWERED_PATH
+from config import (
+    FAQS_PATH,
+    FEEDBACK_PATH,
+    LOG_UNANSWERED_QUERIES,
+    SOURCE_FAQS_PATH,
+    UNANSWERED_PATH,
+)
 from privacy import sanitize_for_log
 
 _LOCK = threading.Lock()
@@ -72,7 +78,8 @@ def normalize_faq(item: Dict[str, Any], fallback_id: str | None = None) -> Dict[
 
 def load_faqs() -> List[Dict[str, Any]]:
     with _LOCK:
-        data = _read_json(FAQS_PATH, [])
+        target = FAQS_PATH if FAQS_PATH.exists() else SOURCE_FAQS_PATH
+        data = _read_json(target, [])
     return [normalize_faq(item, fallback_id=f"FAQ-{idx:03d}") for idx, item in enumerate(data, 1)]
 
 

@@ -9,7 +9,10 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
-DATA_DIR = BASE_DIR / "data"
+IS_VERCEL = bool(os.getenv("VERCEL"))
+SOURCE_FAQS_PATH = BASE_DIR / "data" / "faqs.json"
+
+DATA_DIR = Path("/tmp/college_faq_data") if IS_VERCEL else (BASE_DIR / "data")
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 FAQS_PATH = DATA_DIR / "faqs.json"

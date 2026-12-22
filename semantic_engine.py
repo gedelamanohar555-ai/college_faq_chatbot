@@ -1,37 +1,83 @@
-"""Multilingual sentence-embedding FAQ search engine.
+"""Multilingual FAQ search engine with automatic serverless fallback.
 
 Solves:
 - Limitation 01 (Hallucinations): Returns ONLY verified official FAQ answers when
-  cosine similarity >= SIMILARITY_THRESHOLD. Otherwise returns FALLBACK_MESSAGE.
+  similarity >= threshold. Otherwise returns FALLBACK_MESSAGE ("Please contact the office.").
 - Limitation 02 (Stale documents): Computes a SHA-256 fingerprint of faqs.json and
-  automatically rebuilds embeddings whenever staff update documents.
-- Limitation 03 (Paraphrases & Telugu/English mix): Uses a multilingual sentence
-  transformer with multi-vector matching over canonical questions + Telugu/Tenglish
-  alternate phrasings.
+  automatically rebuilds its index whenever staff update documents.
+- Limitation 03 (Paraphrases & Telugu/English mix):
+  - When `sentence-transformers` + `numpy` are installed (local / Render / Docker),
+    uses `paraphrase-multilingual-MiniLM-L12-v2` multi-vector embeddings.
+  - On lightweight serverless hosts (like Vercel, where PyTorch exceeds bundle limits),
+    automatically uses a built-in pure-Python hybrid word + character n-gram TF-IDF
+    cosine similarity matcher that supports English, Telugu script, and Tenglish.
 """
 
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import logging
+import math
+import re
 import threading
+from collections import Counter
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional
-
-import numpy as np
 
 from config import (
     CACHE_META_PATH,
     CACHE_NPZ_PATH,
     EMBEDDING_MODEL,
     FALLBACK_MESSAGE,
-    FAQS_PATH,
     SIMILARITY_THRESHOLD,
 )
 from faq_store import load_faqs
 
 logger = logging.getLogger(__name__)
+
+_WORD_RE = re.compile(r"[\w\u0C00-\u0C7F]+", re.UNICODE)
+_STOPWORDS = {
+    "a", "an", "the", "is", "are", "was", "were", "am", "be", "been",
+    "to", "of", "in", "on", "at", "for", "from", "by", "with", "about",
+    "do", "does", "did", "can", "could", "should", "would", "will", "shall",
+    "how", "what", "when", "where", "which", "who", "whom", "whose",
+    "i", "me", "my", "we", "our", "you", "your", "it", "its", "this", "that",
+    "and", "or", "if", "as", "into", "get", "please", "tell",
+}
+
+# Lightweight synonyms for serverless TF-IDF mode (handles common student paraphrases)
+_SYNONYMS = {
+    "deadline": "last date",
+    "due": "last date",
+    "tuition": "fee fees",
+    "fees": "fee",
+    "paying": "pay payment",
+    "paid": "pay payment",
+    "kattali": "pay fee",
+    "eppudu": "when last date",
+    "ekkada": "where",
+    "enti": "what",
+    "entha": "how much amount",
+    "ela": "how",
+    "tisukovali": "apply get collect",
+    "teeskavali": "apply get collect",
+    "schedule": "timetable",
+    "timings": "time timings schedule",
+    "curfew": "gate closing time curfew",
+    "admit": "hall ticket",
+    "backlog": "supplementary",
+    "supply": "supplementary",
+    "study": "bonafide",
+    "canteen": "mess food",
+    "food": "mess",
+    "sick": "medical",
+    "ill": "medical",
+    "absent": "leave attendance",
+    "penalty": "fine late",
+    "id": "identity id card",
+}
 
 
 @dataclass
@@ -43,8 +89,43 @@ class MatchResult:
     alternatives: Optional[List[tuple[Dict[str, Any], float]]] = None
 
 
+def _has_neural_backend() -> bool:
+    return (
+        importlib.util.find_spec("numpy") is not None
+        and importlib.util.find_spec("sentence_transformers") is not None
+    )
+
+
+def _tokenize_hybrid(text: str) -> Counter[str]:
+    """Build weighted word + character n-gram features supporting English, Tenglish, and Telugu."""
+    cleaned = " ".join(text.lower().strip().split())
+    words = _WORD_RE.findall(cleaned)
+    features: Counter[str] = Counter()
+
+    expanded_words: List[str] = []
+    for w in words:
+        if w in _STOPWORDS:
+            continue
+        expanded_words.append(w)
+        features[f"w:{w}"] += 2.2
+        if w in _SYNONYMS:
+            for syn in _SYNONYMS[w].split():
+                features[f"w:{syn}"] += 1.4
+
+    # Character n-grams help match spelling variations (Tenglish & Telugu suffixes)
+    joined = " ".join(expanded_words) or cleaned
+    for n in (3, 4):
+        if len(joined) >= n:
+            for i in range(len(joined) - n + 1):
+                gram = joined[i : i + n]
+                if gram.strip():
+                    features[f"c{n}:{gram}"] += 0.35
+
+    return features
+
+
 class SemanticFAQEngine:
-    """In-memory + disk-cached multilingual embedding index for official FAQs."""
+    """Multilingual FAQ search engine (neural embeddings when available, pure-Python TF-IDF on Vercel)."""
 
     def __init__(
         self,
@@ -54,15 +135,24 @@ class SemanticFAQEngine:
         self.model_name = model_name
         self.threshold = threshold
         self._lock = threading.RLock()
+        self._use_neural = _has_neural_backend()
+        self.backend_name = "sentence-transformers" if self._use_neural else "lite-tfidf"
+        self._lite_threshold = min(threshold, 0.36)
         self._model = None
 
         self.faqs: List[Dict[str, Any]] = []
-        self._phrase_embeddings: Optional[np.ndarray] = None
+        self._phrase_embeddings = None
         self._phrase_to_faq_idx: List[int] = []
         self._phrase_texts: List[str] = []
         self._current_fingerprint: Optional[str] = None
 
+        # Pure-Python TF-IDF state
+        self._idf: Dict[str, float] = {}
+        self._phrase_tfidf: List[Dict[str, float]] = []
+
     def _get_model(self):
+        if not self._use_neural:
+            return None
         if self._model is None:
             from sentence_transformers import SentenceTransformer
 
@@ -71,9 +161,9 @@ class SemanticFAQEngine:
         return self._model
 
     @staticmethod
-    def _compute_fingerprint(faqs: List[Dict[str, Any]], model_name: str) -> str:
+    def _compute_fingerprint(faqs: List[Dict[str, Any]], backend_key: str) -> str:
         payload = json.dumps(
-            {"model": model_name, "faqs": faqs},
+            {"backend": backend_key, "faqs": faqs},
             ensure_ascii=False,
             sort_keys=True,
         ).encode("utf-8")
@@ -91,14 +181,55 @@ class SemanticFAQEngine:
                     owners.append(idx)
         return texts, owners
 
+    def _build_lite_index(self, texts: List[str]) -> None:
+        raw_counters = [_tokenize_hybrid(t) for t in texts]
+        doc_freq: Counter[str] = Counter()
+        for cnt in raw_counters:
+            for term in cnt.keys():
+                doc_freq[term] += 1
+
+        n_docs = max(len(raw_counters), 1)
+        self._idf = {
+            term: math.log((1.0 + n_docs) / (1.0 + df)) + 1.0
+            for term, df in doc_freq.items()
+        }
+
+        vectors: List[Dict[str, float]] = []
+        for cnt in raw_counters:
+            vec = {term: (weight * self._idf[term]) for term, weight in cnt.items()}
+            norm = math.sqrt(sum(v * v for v in vec.values())) or 1.0
+            vectors.append({term: v / norm for term, v in vec.items()})
+        self._phrase_tfidf = vectors
+
     def ensure_loaded(self, force_rebuild: bool = False) -> int:
-        """Load FAQs and build/reload embeddings if faqs.json changed."""
         with self._lock:
             faqs = load_faqs()
-            fingerprint = self._compute_fingerprint(faqs, self.model_name)
+            backend_key = self.model_name if self._use_neural else "lite-tfidf-v1"
+            fingerprint = self._compute_fingerprint(faqs, backend_key)
 
-            if not force_rebuild and self._current_fingerprint == fingerprint and self._phrase_embeddings is not None:
+            if not force_rebuild and self._current_fingerprint == fingerprint and self.faqs:
                 return len(self.faqs)
+
+            self.faqs = faqs
+            if not faqs:
+                self._phrase_embeddings = None
+                self._phrase_tfidf = []
+                self._phrase_to_faq_idx = []
+                self._phrase_texts = []
+                self._current_fingerprint = fingerprint
+                return 0
+
+            texts, owners = self._build_phrases(faqs)
+
+            if not self._use_neural:
+                self._build_lite_index(texts)
+                self._phrase_to_faq_idx = owners
+                self._phrase_texts = texts
+                self._current_fingerprint = fingerprint
+                logger.info("Built lightweight TF-IDF index for %d FAQs (%d phrases).", len(faqs), len(texts))
+                return len(self.faqs)
+
+            import numpy as np
 
             # Try loading cached embeddings if fingerprint matches
             if not force_rebuild and CACHE_NPZ_PATH.exists() and CACHE_META_PATH.exists():
@@ -109,22 +240,12 @@ class SemanticFAQEngine:
                         self._phrase_embeddings = cached["embeddings"].astype(np.float32)
                         self._phrase_to_faq_idx = meta["owners"]
                         self._phrase_texts = meta["texts"]
-                        self.faqs = faqs
                         self._current_fingerprint = fingerprint
                         logger.info("Loaded cached embeddings for %d FAQs (%d phrases).", len(faqs), len(self._phrase_texts))
                         return len(self.faqs)
                 except Exception as exc:
                     logger.warning("Failed to load embedding cache, rebuilding: %s", exc)
 
-            self.faqs = faqs
-            if not faqs:
-                self._phrase_embeddings = np.zeros((0, 1), dtype=np.float32)
-                self._phrase_to_faq_idx = []
-                self._phrase_texts = []
-                self._current_fingerprint = fingerprint
-                return 0
-
-            texts, owners = self._build_phrases(faqs)
             model = self._get_model()
             logger.info("Encoding %d phrases across %d FAQs...", len(texts), len(faqs))
             embeddings = model.encode(
@@ -139,7 +260,6 @@ class SemanticFAQEngine:
             self._phrase_texts = texts
             self._current_fingerprint = fingerprint
 
-            # Persist cache for fast restarts
             try:
                 CACHE_NPZ_PATH.parent.mkdir(parents=True, exist_ok=True)
                 np.savez_compressed(CACHE_NPZ_PATH, embeddings=embeddings)
@@ -164,29 +284,48 @@ class SemanticFAQEngine:
     def reload(self) -> int:
         return self.ensure_loaded(force_rebuild=True)
 
+    def _search_lite(self, query: str) -> List[float]:
+        cnt = _tokenize_hybrid(query)
+        q_vec = {term: weight * self._idf.get(term, 1.0) for term, weight in cnt.items()}
+        norm = math.sqrt(sum(v * v for v in q_vec.values())) or 1.0
+        q_vec = {term: v / norm for term, v in q_vec.items()}
+
+        scores: List[float] = []
+        for d_vec in self._phrase_tfidf:
+            # Cosine similarity on sparse normalized dicts
+            if len(q_vec) <= len(d_vec):
+                s = sum(val * d_vec.get(term, 0.0) for term, val in q_vec.items())
+            else:
+                s = sum(val * q_vec.get(term, 0.0) for term, val in d_vec.items())
+            scores.append(float(s))
+        return scores
+
     def search(self, query: str, top_k: int = 3) -> MatchResult:
-        """Find the best matching official FAQ for a student question."""
         cleaned = (query or "").strip()
         if not cleaned:
             return MatchResult(matched=False, score=0.0)
 
         with self._lock:
             self.ensure_loaded()
-            if not self.faqs or self._phrase_embeddings is None or self._phrase_embeddings.shape[0] == 0:
+            if not self.faqs:
                 return MatchResult(matched=False, score=0.0)
 
-            model = self._get_model()
-            query_vec = model.encode(
-                [cleaned],
-                convert_to_numpy=True,
-                normalize_embeddings=True,
-                show_progress_bar=False,
-            )[0].astype(np.float32)
+            if self._use_neural:
+                import numpy as np
 
-            # Because embeddings are L2-normalized, dot product == cosine similarity
-            scores = self._phrase_embeddings @ query_vec
+                model = self._get_model()
+                query_vec = model.encode(
+                    [cleaned],
+                    convert_to_numpy=True,
+                    normalize_embeddings=True,
+                    show_progress_bar=False,
+                )[0].astype(np.float32)
+                scores = (self._phrase_embeddings @ query_vec).tolist()
+                active_threshold = self.threshold
+            else:
+                scores = self._search_lite(cleaned)
+                active_threshold = self._lite_threshold
 
-            # Aggregate best phrase score per FAQ (multi-vector matching)
             best_by_faq: Dict[int, tuple[float, str]] = {}
             for phrase_idx, score_val in enumerate(scores):
                 faq_idx = self._phrase_to_faq_idx[phrase_idx]
@@ -202,10 +341,10 @@ class SemanticFAQEngine:
             alternatives = [
                 (self.faqs[idx], sc)
                 for idx, (sc, _) in ranked[1 : top_k + 1]
-                if sc >= max(0.35, self.threshold - 0.12)
+                if sc >= max(0.25, active_threshold - 0.12)
             ]
 
-            if best_score >= self.threshold:
+            if best_score >= active_threshold:
                 return MatchResult(
                     matched=True,
                     score=best_score,
@@ -239,7 +378,6 @@ class SemanticFAQEngine:
 
 
 def format_official_answer(faq: Dict[str, Any]) -> str:
-    """Format an official verified FAQ answer with source attribution."""
     return (
         f"*{faq['question']}*\n\n"
         f"{faq['answer']}\n\n"
@@ -248,5 +386,4 @@ def format_official_answer(faq: Dict[str, Any]) -> str:
 
 
 def format_fallback_reply() -> str:
-    """Strict non-hallucinating fallback required when no official match is confident."""
     return FALLBACK_MESSAGE

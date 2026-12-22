@@ -52,7 +52,7 @@ EMBEDDING_MODEL = os.getenv(
     "EMBEDDING_MODEL",
     "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
 )
-SIMILARITY_THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", "0.48"))
+SIMILARITY_THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", "0.55"))
 LOG_UNANSWERED_QUERIES = os.getenv("LOG_UNANSWERED_QUERIES", "true").lower() in {
     "1",
     "true",
@@ -63,7 +63,7 @@ LOG_UNANSWERED_QUERIES = os.getenv("LOG_UNANSWERED_QUERIES", "true").lower() in 
 ADMIN_HOST = os.getenv("ADMIN_HOST", "127.0.0.1")
 ADMIN_PORT = int(os.getenv("ADMIN_PORT", "5050"))
 
-FALLBACK_MESSAGE = "Please contact the office."
+FALLBACK_MESSAGE = "Sorry, I don't know the answer to that. Please contact the office."
 PRIVACY_WARNING = (
     "For your privacy, please do not share personal details such as Aadhaar numbers, "
     "passwords, OTPs, bank details, or phone numbers. "

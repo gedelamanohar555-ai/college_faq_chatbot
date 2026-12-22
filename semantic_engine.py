@@ -39,12 +39,21 @@ logger = logging.getLogger(__name__)
 
 _WORD_RE = re.compile(r"[\w\u0C00-\u0C7F]+", re.UNICODE)
 _STOPWORDS = {
+    # English filler & generic college words
     "a", "an", "the", "is", "are", "was", "were", "am", "be", "been",
     "to", "of", "in", "on", "at", "for", "from", "by", "with", "about",
     "do", "does", "did", "can", "could", "should", "would", "will", "shall",
     "how", "what", "when", "where", "which", "who", "whom", "whose",
     "i", "me", "my", "we", "our", "you", "your", "it", "its", "this", "that",
-    "and", "or", "if", "as", "into", "get", "please", "tell",
+    "and", "or", "if", "as", "into", "get", "please", "tell", "give", "know",
+    "need", "want", "have", "has", "any", "info", "information", "details",
+    "college", "campus", "student", "students", "university", "here", "there",
+    # Tenglish filler words
+    "lo", "ye", "emi", "yemi", "vunnay", "unnay", "unnayi", "unda", "undi",
+    "undha", "na", "naku", "naa", "maa", "manaku", "cheppandi", "cheppu",
+    "kosam", "gurinchi", "ki", "ku", "ni", "nu", "ga", "ayithe", "ente",
+    # Telugu common filler words
+    "ఏంటి", "ఎలా", "ఎక్కడ", "ఎప్పుడు", "ఉందా", "ఉంది", "ఉన్నాయి", "గురించి", "కోసం", "కాలేజీ",
 }
 
 # Lightweight synonyms for serverless TF-IDF mode (handles common student paraphrases)
@@ -56,27 +65,28 @@ _SYNONYMS = {
     "paying": "pay payment",
     "paid": "pay payment",
     "kattali": "pay fee",
-    "eppudu": "when last date",
+    "eppudu": "when",
     "ekkada": "where",
     "enti": "what",
-    "entha": "how much amount",
+    "entha": "amount",
     "ela": "how",
-    "tisukovali": "apply get collect",
-    "teeskavali": "apply get collect",
+    "tisukovali": "apply collect",
+    "teeskavali": "apply collect",
     "schedule": "timetable",
-    "timings": "time timings schedule",
-    "curfew": "gate closing time curfew",
+    "timings": "time timings",
+    "time": "timings",
+    "curfew": "gate closing curfew",
     "admit": "hall ticket",
     "backlog": "supplementary",
     "supply": "supplementary",
     "study": "bonafide",
-    "canteen": "mess food",
     "food": "mess",
     "sick": "medical",
     "ill": "medical",
     "absent": "leave attendance",
     "penalty": "fine late",
-    "id": "identity id card",
+    "lost": "lose poindi duplicate",
+    "id": "id card identity",
 }
 
 
@@ -96,30 +106,43 @@ def _has_neural_backend() -> bool:
     )
 
 
+def _content_words(text: str) -> set[str]:
+    """Return non-stopword content tokens (plus synonym expansions)."""
+    words = _WORD_RE.findall(text.lower().strip())
+    content: set[str] = set()
+    for w in words:
+        if w in _STOPWORDS or len(w) <= 1:
+            continue
+        content.add(w)
+        if w in _SYNONYMS:
+            for syn in _SYNONYMS[w].split():
+                if syn not in _STOPWORDS and len(syn) > 1:
+                    content.add(syn)
+    return content
+
+
 def _tokenize_hybrid(text: str) -> Counter[str]:
-    """Build weighted word + character n-gram features supporting English, Tenglish, and Telugu."""
+    """Build weighted word + light character n-gram features for English, Tenglish, and Telugu."""
     cleaned = " ".join(text.lower().strip().split())
     words = _WORD_RE.findall(cleaned)
     features: Counter[str] = Counter()
 
     expanded_words: List[str] = []
     for w in words:
-        if w in _STOPWORDS:
+        if w in _STOPWORDS or len(w) <= 1:
             continue
         expanded_words.append(w)
-        features[f"w:{w}"] += 2.2
+        features[f"w:{w}"] += 2.6
         if w in _SYNONYMS:
             for syn in _SYNONYMS[w].split():
-                features[f"w:{syn}"] += 1.4
+                if syn not in _STOPWORDS and len(syn) > 1:
+                    features[f"w:{syn}"] += 1.5
 
-    # Character n-grams help match spelling variations (Tenglish & Telugu suffixes)
-    joined = " ".join(expanded_words) or cleaned
-    for n in (3, 4):
-        if len(joined) >= n:
-            for i in range(len(joined) - n + 1):
-                gram = joined[i : i + n]
-                if gram.strip():
-                    features[f"c{n}:{gram}"] += 0.35
+    # Light character n-grams only on content words (prevents suffix collisions like placements/installments)
+    for w in expanded_words:
+        if len(w) >= 4:
+            for i in range(len(w) - 3 + 1):
+                features[f"c3:{w[i:i+3]}"] += 0.14
 
     return features
 
@@ -137,17 +160,19 @@ class SemanticFAQEngine:
         self._lock = threading.RLock()
         self._use_neural = _has_neural_backend()
         self.backend_name = "sentence-transformers" if self._use_neural else "lite-tfidf"
-        self._lite_threshold = min(threshold, 0.36)
+        self._lite_threshold = max(threshold, 0.62)
         self._model = None
 
         self.faqs: List[Dict[str, Any]] = []
         self._phrase_embeddings = None
         self._phrase_to_faq_idx: List[int] = []
         self._phrase_texts: List[str] = []
+        self._phrase_content_words: List[set[str]] = []
         self._current_fingerprint: Optional[str] = None
 
         # Pure-Python TF-IDF state
         self._idf: Dict[str, float] = {}
+        self._max_idf: float = 1.0
         self._phrase_tfidf: List[Dict[str, float]] = []
 
     def _get_model(self):
@@ -183,6 +208,7 @@ class SemanticFAQEngine:
 
     def _build_lite_index(self, texts: List[str]) -> None:
         raw_counters = [_tokenize_hybrid(t) for t in texts]
+        self._phrase_content_words = [_content_words(t) for t in texts]
         doc_freq: Counter[str] = Counter()
         for cnt in raw_counters:
             for term in cnt.keys():
@@ -193,6 +219,8 @@ class SemanticFAQEngine:
             term: math.log((1.0 + n_docs) / (1.0 + df)) + 1.0
             for term, df in doc_freq.items()
         }
+        # Out-of-vocabulary query words are rare topic words (e.g. "placements", "parking", "fest")
+        self._max_idf = math.log((1.0 + n_docs) / 1.0) + 1.0
 
         vectors: List[Dict[str, float]] = []
         for cnt in raw_counters:
@@ -285,18 +313,35 @@ class SemanticFAQEngine:
         return self.ensure_loaded(force_rebuild=True)
 
     def _search_lite(self, query: str) -> List[float]:
+        q_content = _content_words(query)
+        if not q_content:
+            return [0.0] * len(self._phrase_tfidf)
+
         cnt = _tokenize_hybrid(query)
-        q_vec = {term: weight * self._idf.get(term, 1.0) for term, weight in cnt.items()}
+        q_vec = {
+            term: weight * self._idf.get(term, self._max_idf)
+            for term, weight in cnt.items()
+        }
         norm = math.sqrt(sum(v * v for v in q_vec.values())) or 1.0
         q_vec = {term: v / norm for term, v in q_vec.items()}
 
         scores: List[float] = []
-        for d_vec in self._phrase_tfidf:
+        for idx, d_vec in enumerate(self._phrase_tfidf):
+            p_content = self._phrase_content_words[idx] if idx < len(self._phrase_content_words) else set()
+            overlap = q_content & p_content
+            # Require at least one exact content-word match to prevent unrelated suffix collisions
+            if not overlap:
+                scores.append(0.0)
+                continue
             # Cosine similarity on sparse normalized dicts
             if len(q_vec) <= len(d_vec):
                 s = sum(val * d_vec.get(term, 0.0) for term, val in q_vec.items())
             else:
                 s = sum(val * q_vec.get(term, 0.0) for term, val in d_vec.items())
+            # Also require good coverage of the user's real content words
+            coverage = len(overlap) / len(q_content)
+            if coverage < 0.5 and len(q_content) >= 2:
+                s *= 0.55
             scores.append(float(s))
         return scores
 

@@ -1,0 +1,704 @@
+[
+  {
+    "id": "FAQ-001",
+    "category": "Fees & Payments",
+    "question": "What is the last date to pay semester tuition fees?",
+    "alternate_phrasings": [
+      "fee last date eppudu",
+      "tuition fee due date",
+      "when should I pay semester fee",
+      "fees kattaniki last date enti",
+      "సెమిస్టర్ ఫీజు చెల్లించడానికి చివరి తేదీ ఎప్పుడు"
+    ],
+    "answer": "Semester tuition fees must be paid within 15 days from the commencement of the semester without a late fine. The exact deadline for the current semester is displayed on the College Notice Board and the official Accounts Circular. For confirmation of the current date, visit the Accounts Office (Block A, Ground Floor).",
+    "source": "Accounts Office Fee Circular",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-002",
+    "category": "Fees & Payments",
+    "question": "How can I pay my college fees online?",
+    "alternate_phrasings": [
+      "online lo fee ela kattali",
+      "fee payment portal link",
+      "UPI debit card fee payment",
+      "how to pay tuition fee digitally",
+      "ఆన్‌లైన్‌లో కాలేజీ ఫీజు ఎలా చెల్లించాలి"
+    ],
+    "answer": "Log in to the official College Student Portal using your official student credentials, open the 'Fee Payment' section, and pay using UPI, Net Banking, or Debit/Credit Card. Save the downloaded e-receipt for future verification. Do not share your password or OTP with anyone.",
+    "source": "Student Portal Payment Guide",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-003",
+    "category": "Fees & Payments",
+    "question": "What is the late fee fine if I miss the tuition fee deadline?",
+    "alternate_phrasings": [
+      "late fee fine entha",
+      "penalty for late fee payment",
+      "fee deadline miss ayithe entha kattali",
+      "ఆలస్య రుసుము ఎంత"
+    ],
+    "answer": "As per the official Accounts Office policy, a late fine applies after the fee deadline: Rs. 100 per week for the first two weeks, followed by Rs. 500 flat fine thereafter until exam registration closes. Any fee waiver or extension requires written approval from the Principal.",
+    "source": "Accounts Office Fee Circular",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-004",
+    "category": "Fees & Payments",
+    "question": "Where can I collect my fee receipt after paying offline?",
+    "alternate_phrasings": [
+      "fee receipt ekkada tesukovali",
+      "duplicate fee receipt",
+      "how to get payment receipt",
+      "ఫీజు రసీదు ఎక్కడ తీసుకోవాలి"
+    ],
+    "answer": "For challan/bank payments, submit the college copy of the bank challan at the Accounts Counter (Block A, Ground Floor) between 10:00 AM and 3:30 PM on working days. Your stamped official receipt is issued the same day. For a duplicate receipt, submit a written request to the Accounts Office.",
+    "source": "Accounts Office Manual",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-005",
+    "category": "Fees & Payments",
+    "question": "What is the examination fee amount and due date?",
+    "alternate_phrasings": [
+      "exam fee entha",
+      "exam fee last date eppudu",
+      "semester exam fees details",
+      "పరీక్ష ఫీజు ఎంత మరియు చివరి తేదీ ఎప్పుడు"
+    ],
+    "answer": "Exam fees are announced in the official Exam Cell notification approximately 4 weeks before semester exams begin. Regular exam fee and supplementary fee (per subject) differ by program. Check the Exam Cell Notice Board or the official website notifications for the exact current amount and deadline.",
+    "source": "Exam Cell Notification",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-006",
+    "category": "Fees & Payments",
+    "question": "Can I pay my college fees in installments?",
+    "alternate_phrasings": [
+      "fee installment option unda",
+      "can I pay fee part by part",
+      "emi or split fee payment",
+      "ఫీజు వాయిదాలలో చెల్లించవచ్చా"
+    ],
+    "answer": "Installment payments are considered only in genuine financial hardship cases. Submit a formal request letter addressed to the Principal through your Head of Department (HoD) before the original fee due date, along with supporting fee details. Only written approvals from the Principal's office are valid.",
+    "source": "College Fee Policy",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-007",
+    "category": "Fees & Payments",
+    "question": "What is the fee refund policy if I withdraw admission?",
+    "alternate_phrasings": [
+      "admission cancel chesthe fee refund vastunda",
+      "caution deposit refund",
+      "how to get fee refund",
+      "అడ్మిషన్ రద్దు చేస్తే ఫీజు రిఫండ్ అవుతుందా"
+    ],
+    "answer": "Admission cancellation and fee refunds follow the applicable university/AICTE/state regulatory guidelines based on the date of withdrawal. Caution deposits are refundable upon graduation after submitting the completed 'No Dues' clearance form to the Accounts Office.",
+    "source": "Admissions & Refund Policy",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-008",
+    "category": "Fees & Payments",
+    "question": "What should I do if money was deducted online but the fee status shows unpaid?",
+    "alternate_phrasings": [
+      "amount cut ayindi kani fee paid raledu",
+      "failed fee transaction money deducted",
+      "online payment stuck",
+      "డబ్బు కట్ అయింది కానీ ఫీజు అన్‌పెయిడ్ చూపిస్తోంది"
+    ],
+    "answer": "Wait 24 to 48 working hours for automatic bank reconciliation before attempting a second payment. If the status still shows unpaid, visit the Accounts Office with your transaction reference number and date (do NOT share card PIN, CVV, or OTP).",
+    "source": "Student Portal Payment Guide",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-009",
+    "category": "Timetable & Academics",
+    "question": "Where can I find the current class timetable?",
+    "alternate_phrasings": [
+      "class timetable ekkada untundi",
+      "daily schedule where to check",
+      "section wise timetable",
+      "క్లాస్ టైమ్ టేబుల్ ఎక్కడ చూడాలి"
+    ],
+    "answer": "Official class timetables for every department and section are published on the Department Notice Board and the College Student Portal under 'Academics > Timetable'. Updated copies are also shared through your official class advisor channel.",
+    "source": "Academic Section Circular",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-010",
+    "category": "Timetable & Academics",
+    "question": "What are the regular college working hours and timings?",
+    "alternate_phrasings": [
+      "college timings enti",
+      "college start time and end time",
+      "working days of college",
+      "కాలేజీ టైమింగ్స్ ఏంటి"
+    ],
+    "answer": "Regular classes run Monday to Saturday from 9:15 AM to 4:15 PM (with a lunch break from 12:45 PM to 1:30 PM), except on second Saturdays and declared public holidays. The Administrative Office operates from 9:30 AM to 4:30 PM (lunch: 1:00 PM to 1:45 PM).",
+    "source": "Academic Calendar",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-011",
+    "category": "Timetable & Academics",
+    "question": "Where can I download the academic calendar and holiday list?",
+    "alternate_phrasings": [
+      "academic calendar ekkada dorukutundi",
+      "holidays list eppudu",
+      "semester start and end dates",
+      "సెలవుల జాబితా మరియు అకడమిక్ క్యాలెండర్"
+    ],
+    "answer": "The approved academic calendar—including semester start dates, mid-term exam windows, vacations, and public holidays—is available on the official college website under 'Academics > Academic Calendar' and on the Main Notice Board.",
+    "source": "Academic Calendar",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-012",
+    "category": "Timetable & Academics",
+    "question": "What is the minimum attendance required to write semester exams?",
+    "alternate_phrasings": [
+      "minimum attendance entha kavali",
+      "75 percent attendance rule",
+      "attendance shortage condomation",
+      "పరీక్షలు రాయడానికి కనీస హాజరు ఎంత ఉండాలి"
+    ],
+    "answer": "Students must maintain at least 75% aggregate attendance in each semester to be eligible for end-semester examinations. Students with attendance between 65% and 74% may apply for condonation only with valid medical documentation and prescribed condonation fee, subject to university rules. Below 65% results in detention.",
+    "source": "Academic Regulations Handbook",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-013",
+    "category": "Timetable & Academics",
+    "question": "How do I submit a medical leave application?",
+    "alternate_phrasings": [
+      "medical leave ela apply cheyali",
+      "sick leave certificate submission",
+      "absent medical reason procedure",
+      "మెడికల్ లీవ్ ఎలా అప్లై చేయాలి"
+    ],
+    "answer": "Submit a written leave application endorsed by a parent/guardian along with a registered doctor's medical certificate to your Class Advisor and HoD within 3 working days of returning to college. Please note medical leave only supports condonation eligibility (65%–74%) and does not convert absent days into present days.",
+    "source": "Academic Regulations Handbook",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-014",
+    "category": "Timetable & Academics",
+    "question": "Where can I check my syllabus and subject credits?",
+    "alternate_phrasings": [
+      "syllabus copy ekkada untundi",
+      "credits for each subject",
+      "course curriculum regulation",
+      "సిలబస్ కాపీ ఎక్కడ దొరుకుతుంది"
+    ],
+    "answer": "The latest regulation syllabus PDFs and credit structures for all branches are hosted on the official college website under 'Departments > [Your Department] > Syllabus' and in the Central Library reference section.",
+    "source": "Academic Section Circular",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-015",
+    "category": "Timetable & Academics",
+    "question": "How can I change my elective subject?",
+    "alternate_phrasings": [
+      "elective change chesukovacha",
+      "open elective switch procedure",
+      "change optional subject",
+      "ఎలక్టివ్ సబ్జెక్ట్ మార్చుకోవచ్చా"
+    ],
+    "answer": "Elective change requests are permitted only during the first 10 working days of the semester, subject to seat availability. Submit a signed request form through your Class Advisor to the HoD for approval.",
+    "source": "Academic Section Circular",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-016",
+    "category": "Timetable & Academics",
+    "question": "How are lab schedules and internal lab exams announced?",
+    "alternate_phrasings": [
+      "lab timetable eppudu",
+      "practical exam schedule",
+      "lab manual and record rules",
+      "ల్యాబ్ టైమ్ టేబుల్ మరియు ప్రాక్టికల్ పరీక్షలు"
+    ],
+    "answer": "Lab batch divisions and practical schedules are posted on your Department Notice Board during the first week of the semester. Internal and external practical exam dates are published by the Exam Cell at least 10 days before the exams.",
+    "source": "Department Lab Guidelines",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-017",
+    "category": "Exams & Results",
+    "question": "When will the semester exam timetable be released?",
+    "alternate_phrasings": [
+      "exam timetable eppudu release avthundi",
+      "final exam dates",
+      "mid exam schedule eppudu",
+      "పరీక్షల టైమ్ టేబుల్ ఎప్పుడు విడుదల అవుతుంది"
+    ],
+    "answer": "Semester end-examination timetables are published by the Exam Cell 3 to 4 weeks prior to exam commencement on the official college website ('Examinations > Timetables') and on the Exam Cell Notice Board. Mid-term schedules are released 2 weeks prior.",
+    "source": "Exam Cell Handbook",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-018",
+    "category": "Exams & Results",
+    "question": "How and where do I collect my exam hall ticket?",
+    "alternate_phrasings": [
+      "hall ticket ekkada tesukovali",
+      "admit card download",
+      "when will hall tickets be issued",
+      "హాల్ టికెట్ ఎక్కడ తీసుకోవాలి"
+    ],
+    "answer": "Hall tickets are released 3 to 5 days before the first exam. Once you clear all tuition/exam fee dues and meet attendance eligibility, collect your stamped hall ticket from your Department Office or download it from the Student Portal as notified by the Exam Cell.",
+    "source": "Exam Cell Handbook",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-019",
+    "category": "Exams & Results",
+    "question": "What should I do if I lose my hall ticket on exam day?",
+    "alternate_phrasings": [
+      "hall ticket poindi em cheyali",
+      "forgot hall ticket exam",
+      "duplicate hall ticket",
+      "హాల్ టికెట్ పోతే ఏం చేయాలి"
+    ],
+    "answer": "Report immediately to the Exam Cell (Block B, First Floor) at least 45 minutes before the exam starts, carrying your official College ID card. The Exam Cell can issue a duplicate/provisional hall ticket as per college rules.",
+    "source": "Exam Cell Handbook",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-020",
+    "category": "Exams & Results",
+    "question": "How do I apply for revaluation or recounting of exam marks?",
+    "alternate_phrasings": [
+      "revaluation ela apply cheyali",
+      "recounting fee and procedure",
+      "paper verification process",
+      "రీవాల్యుయేషన్ లేదా రీకౌంటింగ్ కోసం ఎలా దరఖాస్తు చేయాలి"
+    ],
+    "answer": "After results are declared, apply for revaluation or recounting at the Exam Cell within the deadline mentioned in the result notification (typically 7 to 10 days). Submit the prescribed form along with the fee payment receipt per subject.",
+    "source": "Exam Cell Notification",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-021",
+    "category": "Exams & Results",
+    "question": "How do I register for supplementary or backlog exams?",
+    "alternate_phrasings": [
+      "supply exam registration eppudu",
+      "backlog exam form and fee",
+      "arrear exam application",
+      "సప్లిమెంటరీ పరీక్షలకు ఎలా నమోదు చేసుకోవాలి"
+    ],
+    "answer": "Supplementary exam notifications are issued along with or shortly after regular exam notifications. Fill out the supplementary application form at the Exam Cell or on the Student Portal and pay the prescribed per-subject fee before the notified due date.",
+    "source": "Exam Cell Handbook",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-022",
+    "category": "Exams & Results",
+    "question": "Where can I check my semester exam results?",
+    "alternate_phrasings": [
+      "results ekkada chudali",
+      "semester marks online check",
+      "exam result portal",
+      "పరీక్ష ఫలితాలు ఎక్కడ చూడాలి"
+    ],
+    "answer": "Official results are published on the university/college results portal and announced via the Exam Cell Notice Board. Always rely on the official college/university domain links posted on the notice board.",
+    "source": "Exam Cell Handbook",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-023",
+    "category": "Exams & Results",
+    "question": "What is the grading scale and how are SGPA and CGPA calculated?",
+    "alternate_phrasings": [
+      "cgpa to percentage formula",
+      "sgpa calculation rule",
+      "grade points table",
+      "SGPA మరియు CGPA ఎలా లెక్కిస్తారు"
+    ],
+    "answer": "SGPA is the credit-weighted average of grade points earned in a semester. CGPA is the credit-weighted average across all completed semesters. For the official university percentage conversion formula and letter-grade table, refer to your Academic Regulations Handbook or request an official conversion certificate from the Exam Cell.",
+    "source": "Academic Regulations Handbook",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-024",
+    "category": "Certificates & Office",
+    "question": "How do I apply for a Bonafide or Study Certificate?",
+    "alternate_phrasings": [
+      "bonafide certificate ela tisukovali",
+      "study certificate application process",
+      "bonafide certificate required documents",
+      "బోనఫైడ్ సర్టిఫికెట్ ఎలా తీసుకోవాలి"
+    ],
+    "answer": "Submit a written application form (available at the Administrative Office, Block A) specifying the purpose (scholarship, bank loan, bus pass, etc.), accompanied by a photocopy of your College ID card and current semester fee receipt. Processing usually takes 2 working days.",
+    "source": "Administrative Office SOP",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-025",
+    "category": "Certificates & Office",
+    "question": "How do I get a Transfer Certificate (TC) and Conduct Certificate?",
+    "alternate_phrasings": [
+      "tc eppudu istaru",
+      "transfer certificate procedure",
+      "conduct certificate process",
+      "టీసీ మరియు కండక్ట్ సర్టిఫికెట్ ఎలా పొందాలి"
+    ],
+    "answer": "Submit the TC application form along with the completed 'No Dues' clearance form (signed by Library, Hostel, Lab, Sports, and Accounts Office) at the Administrative Office. The Transfer and Conduct Certificates are normally issued within 3 to 5 working days.",
+    "source": "Administrative Office SOP",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-026",
+    "category": "Certificates & Office",
+    "question": "How can I collect my semester marks memo or grade sheet?",
+    "alternate_phrasings": [
+      "marks memo ekkada istaru",
+      "grade sheet collection",
+      "consolidated marks memo cmm",
+      "మార్కుల మెమో ఎక్కడ తీసుకోవాలి"
+    ],
+    "answer": "Original semester marks memos are distributed through your Department Office / Exam Cell after they arrive from the university. You must bring your College ID card to sign and collect your memo. Consolidated Marks Memos (CMM) are issued after clearing all subjects.",
+    "source": "Exam Cell Handbook",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-027",
+    "category": "Certificates & Office",
+    "question": "How do I apply for a Provisional Certificate (PC) or Original Degree?",
+    "alternate_phrasings": [
+      "provisional certificate eppudu vastundi",
+      "od apply cheyadam ela",
+      "original degree certificate procedure",
+      "ప్రొవిజనల్ సర్టిఫికెట్ మరియు ఒరిజినల్ డిగ్రీ"
+    ],
+    "answer": "After passing all subjects, collect the Provisional Certificate (PC) notification instructions from the Exam Cell. Original Degree (OD) applications are submitted through the official university convocation portal during the announced window.",
+    "source": "Exam Cell Handbook",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-028",
+    "category": "Certificates & Office",
+    "question": "What should I do if I lose my College ID card?",
+    "alternate_phrasings": [
+      "id card poindi new one ela",
+      "duplicate id card procedure",
+      "lost college identity card",
+      "కాలేజీ ఐడీ కార్డు పోతే ఏం చేయాలి"
+    ],
+    "answer": "Submit a written request to the Administrative Office reporting the lost ID card, pay the duplicate ID card fee at the Accounts Office, and submit a recent passport-size photograph with the receipt. A duplicate card is usually ready within 5 working days.",
+    "source": "Administrative Office SOP",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-029",
+    "category": "Certificates & Office",
+    "question": "How do I get a Fee Structure or Expenditure Certificate for an education loan?",
+    "alternate_phrasings": [
+      "education loan fee structure letter",
+      "bank loan certificate college",
+      "expenditure certificate ela tisukovali",
+      "ఎడ్యుకేషన్ లోన్ కోసం ఫీజు స్ట్రక్చర్ సర్టిఫికెట్"
+    ],
+    "answer": "Request the official Fee Structure / Expenditure Certificate at the Accounts Office (Block A) by submitting a simple application mentioning the course year and bank name. It is typically issued within 2 to 3 working days.",
+    "source": "Accounts Office Manual",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-030",
+    "category": "Certificates & Office",
+    "question": "How do I apply for official transcripts or Letter of Recommendation (LOR)?",
+    "alternate_phrasings": [
+      "transcripts process higher studies",
+      "lor ela tisukovali",
+      "medium of instruction certificate",
+      "ట్రాన్స్‌క్రిప్ట్స్ లేదా LOR ఎలా తీసుకోవాలి"
+    ],
+    "answer": "For official transcripts and Medium of Instruction (MOI) certificates, apply at the Exam Cell with copies of your semester memos and fee receipt (allow 7 to 10 working days). For LORs, approach your faculty mentor or HoD directly with your academic resume and university deadlines.",
+    "source": "Exam Cell Handbook",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-031",
+    "category": "Certificates & Office",
+    "question": "How can I correct a spelling mistake in my name on college records or memos?",
+    "alternate_phrasings": [
+      "name correction on memo",
+      "spelling mistake certificate",
+      "date of birth correction college",
+      "పేరు లేదా వివరాలలో తప్పు ఉంటే ఎలా మార్చుకోవాలి"
+    ],
+    "answer": "Submit a correction request at the Administrative Office / Exam Cell attaching a copy of your SSC/10th Standard marks memo as proof. Do NOT send personal documents or ID numbers to this chatbot—submit copies only at the official office counter.",
+    "source": "Administrative Office SOP",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-032",
+    "category": "Hostel & Mess",
+    "question": "What are the hostel gate closing (curfew) timings?",
+    "alternate_phrasings": [
+      "hostel curfew timings enti",
+      "hostel gate closing time",
+      "last entry time hostel",
+      "హాస్టల్ గేట్ మూసివేసే సమయం ఎప్పుడు"
+    ],
+    "answer": "All hostel residents must return to the hostel by the official curfew time: 7:30 PM on weekdays and 8:00 PM on Sundays/holidays (or as updated on the Warden's Notice Board). Late entry requires prior written permission from the Hostel Warden.",
+    "source": "Hostel Rules & Regulations",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-033",
+    "category": "Hostel & Mess",
+    "question": "What are the hostel mess timings for breakfast, lunch, snacks, and dinner?",
+    "alternate_phrasings": [
+      "mess timings enti",
+      "hostel food timings",
+      "breakfast lunch dinner time",
+      "హాస్టల్ మెస్ టైమింగ్స్ ఏంటి"
+    ],
+    "answer": "Standard mess timings are:\n• Breakfast: 7:30 AM – 8:50 AM\n• Lunch: 12:45 PM – 2:00 PM\n• Evening Snacks/Tea: 4:30 PM – 5:30 PM\n• Dinner: 7:30 PM – 9:00 PM\nPlease verify any holiday schedule changes on the Mess Notice Board.",
+    "source": "Hostel Rules & Regulations",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-034",
+    "category": "Hostel & Mess",
+    "question": "How do I apply for hostel outing or home-visit leave permission?",
+    "alternate_phrasings": [
+      "hostel outing permission ela tisukovali",
+      "night out leave pass hostel",
+      "home pass procedure",
+      "హాస్టల్ అవుటింగ్ లేదా హోమ్ పాస్ అనుమతి"
+    ],
+    "answer": "Submit an outing/leave slip in the Warden's Office at least one day in advance for overnight or home visits (same-day outing slips are submitted before morning assembly). Parent/guardian confirmation is required for overnight leave, and residents must sign the gate register while exiting and returning.",
+    "source": "Hostel Rules & Regulations",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-035",
+    "category": "Hostel & Mess",
+    "question": "How do I apply for hostel admission or room allotment?",
+    "alternate_phrasings": [
+      "hostel seat ela vastundi",
+      "hostel application procedure",
+      "room allotment rules",
+      "హాస్టల్ అడ్మిషన్ లేదా రూమ్ ఎలా పొందాలి"
+    ],
+    "answer": "Collect the hostel admission form from the Chief Warden's Office or download it from the official college website after confirming your college admission. Room allotments are made on a first-come, first-served basis upon payment of the hostel and mess fee.",
+    "source": "Hostel Rules & Regulations",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-036",
+    "category": "Hostel & Mess",
+    "question": "Which items are prohibited inside hostel rooms?",
+    "alternate_phrasings": [
+      "not allowed items in hostel",
+      "heater kettle allowed in hostel",
+      "hostel banned items",
+      "హాస్టల్ రూమ్‌లో అనుమతి లేని వస్తువులు ఏవి"
+    ],
+    "answer": "High-power electrical appliances (heaters, electric kettles, induction stoves, irons), alcohol, tobacco, flammable materials, and pets are strictly prohibited inside hostel rooms. Violation may lead to fines or cancellation of hostel accommodation.",
+    "source": "Hostel Rules & Regulations",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-037",
+    "category": "Hostel & Mess",
+    "question": "Are parents or visitors allowed inside the hostel?",
+    "alternate_phrasings": [
+      "visitor timings hostel",
+      "parents stay allowed in hostel",
+      "friends entry hostel rules",
+      "హాస్టల్‌లోకి తల్లిదండ్రులు లేదా విజిటర్స్ రావచ్చా"
+    ],
+    "answer": "Registered parents/guardians may visit students in the designated Visitors' Lounge during visiting hours (typically 4:30 PM – 6:30 PM on weekdays and 10:00 AM – 6:00 PM on Sundays/holidays) after signing the security register. Outside visitors are not permitted inside residential rooms.",
+    "source": "Hostel Rules & Regulations",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-038",
+    "category": "Hostel & Mess",
+    "question": "How do I report a maintenance issue like fan, light, or water problem in the hostel?",
+    "alternate_phrasings": [
+      "hostel repair complaint ekkada ivvali",
+      "electricity water problem hostel",
+      "maintenance register",
+      "హాస్టల్ మరమ్మత్తు ఫిర్యాదు ఎక్కడ ఇవ్వాలి"
+    ],
+    "answer": "Record your room number and issue details in the Maintenance Complaint Register kept with the Hostel Supervisor/Caretaker. For urgent electrical or plumbing emergencies, notify the Hostel Warden or campus security immediately.",
+    "source": "Hostel Rules & Regulations",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-039",
+    "category": "Hostel & Mess",
+    "question": "Can I get a mess fee reduction when going home for a long break?",
+    "alternate_phrasings": [
+      "mess bill reduction rule",
+      "mess holiday rebate",
+      "absent from hostel mess deduction",
+      "సెలవులకు ఇంటికి వెళ్తే మెస్ ఫీజు తగ్గుతుందా"
+    ],
+    "answer": "Mess rebates are granted only for declared college vacations or approved medical/academic absences exceeding 7 consecutive days, provided prior written approval is obtained from the Warden before leaving. Rebates are not applicable for unapproved absences.",
+    "source": "Hostel Rules & Regulations",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-040",
+    "category": "Scholarships",
+    "question": "Which government scholarships are available and where do I apply?",
+    "alternate_phrasings": [
+      "scholarship ela apply cheyali",
+      "jvd epass scholarship info",
+      "merit scholarship details",
+      "స్కాలర్‌షిప్ ఎలా దరఖాస్తు చేయాలి"
+    ],
+    "answer": "Eligible students can apply for State Government fee reimbursement/post-matric scholarships and National Scholarship Portal (NSP) schemes via the respective official government portals. Contact the Scholarship Section (Block A) for verification deadlines. Never send Aadhaar or bank account numbers to this bot.",
+    "source": "Scholarship Section Notice",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-041",
+    "category": "Scholarships",
+    "question": "What documents should I submit to the college Scholarship Section?",
+    "alternate_phrasings": [
+      "scholarship documents required",
+      "scholarship verification papers",
+      "scholarship renewal documents",
+      "స్కాలర్‌షిప్ కోసం కావాల్సిన పత్రాలు"
+    ],
+    "answer": "Typically you submit a printed copy of the online scholarship application, current Bonafide certificate, previous marks memos, and fee receipt to the Scholarship Section office in person. Check the official Scholarship Notice Board for the exact checklist for your scheme.",
+    "source": "Scholarship Section Notice",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-042",
+    "category": "Scholarships",
+    "question": "What is the minimum attendance needed to renew a scholarship?",
+    "alternate_phrasings": [
+      "scholarship ki attendance entha kavali",
+      "scholarship renewal eligibility",
+      "attendance rule for fee reimbursement",
+      "స్కాలర్‌షిప్ రెన్యువల్‌కు ఎంత హాజరు అవసరం"
+    ],
+    "answer": "Most government scholarship schemes require a minimum of 75% attendance and passing/promotion criteria as set by the issuing authority. Verify your scheme's exact guidelines with the Scholarship Section.",
+    "source": "Scholarship Section Notice",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-043",
+    "category": "Scholarships",
+    "question": "How do I check the status of my scholarship application?",
+    "alternate_phrasings": [
+      "scholarship status ela chudali",
+      "fee reimbursement amount credited check",
+      "scholarship pending office",
+      "స్కాలర్‌షిప్ స్టేటస్ ఎలా చెక్ చేయాలి"
+    ],
+    "answer": "Track your application directly on the official government scholarship portal where you applied (using your own private login). If the portal shows 'Pending at College Level', visit the Scholarship Section during working hours with your application printout.",
+    "source": "Scholarship Section Notice",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-044",
+    "category": "Campus Facilities",
+    "question": "What are the Central Library timings and book borrowing rules?",
+    "alternate_phrasings": [
+      "library timings enti",
+      "how many books can I borrow",
+      "library late return fine",
+      "లైబ్రరీ టైమింగ్స్ మరియు పుస్తకాల నియమాలు"
+    ],
+    "answer": "The Central Library is open from 8:30 AM to 6:30 PM on working days (extended hours during exams are notified separately). Students may borrow up to 3 books at a time for 14 days using their official Library Card. Overdue books attract a daily late fine as posted at the circulation desk.",
+    "source": "Central Library Rules",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-045",
+    "category": "Campus Facilities",
+    "question": "How do I get a college bus pass or student RTC bus pass?",
+    "alternate_phrasings": [
+      "bus pass ela tisukovali",
+      "college transport routes and fee",
+      "bus timing details",
+      "బస్ పాస్ ఎలా తీసుకోవాలి"
+    ],
+    "answer": "For college buses, register your route and pay the transport fee at the Transport Office (Near Main Gate) to collect your pass. For government/RTC student bus passes, get your Bonafide Certificate and application form stamped by the Administrative Office.",
+    "source": "Transport Office Circular",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-046",
+    "category": "Campus Facilities",
+    "question": "How do I access campus Wi-Fi?",
+    "alternate_phrasings": [
+      "campus wifi ela connect cheyali",
+      "student wifi login",
+      "internet facility in college",
+      "క్యాంపస్ వైఫై ఎలా కనెక్ట్ చేయాలి"
+    ],
+    "answer": "Campus Wi-Fi is available for registered students in academic blocks and the library. Apply for your individual Wi-Fi account at the IT Helpdesk / Computer Center with your College ID card. Never share your Wi-Fi password with others.",
+    "source": "IT Helpdesk Policy",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-047",
+    "category": "Campus Facilities",
+    "question": "Is there medical or first-aid support on campus?",
+    "alternate_phrasings": [
+      "medical room ekkada undi",
+      "doctor available on campus",
+      "first aid emergency",
+      "కాలేజీలో మెడికల్ రూమ్ ఎక్కడ ఉంది"
+    ],
+    "answer": "Yes. A First-Aid & Health Room is located on the Ground Floor of Block C with basic medical supplies and an on-call nurse during college hours. In case of any medical emergency, inform the nearest faculty member, Warden, or main gate security immediately.",
+    "source": "Campus Safety Guidelines",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-048",
+    "category": "General & Rules",
+    "question": "What is the college dress code and ID card policy?",
+    "alternate_phrasings": [
+      "dress code unda college lo",
+      "id card mandatory rule",
+      "uniform rules campus",
+      "కాలేజీ డ్రెస్ కోడ్ మరియు ఐడీ కార్డు నియమాలు"
+    ],
+    "answer": "All students must wear formal/neat attire appropriate for an academic institution and visibly wear their official College ID card at all times inside the campus, labs, library, and examination halls. Prescribed lab coats/shoes are mandatory during workshop and lab sessions.",
+    "source": "Student Code of Conduct",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-049",
+    "category": "General & Rules",
+    "question": "How does the college handle anti-ragging complaints or student grievances?",
+    "alternate_phrasings": [
+      "ragging complaint ekkada ivvali",
+      "grievance cell contact",
+      "anti ragging helpline",
+      "ర్యాగింగ్ ఫిర్యాదు ఎక్కడ చేయాలి"
+    ],
+    "answer": "The college maintains a zero-tolerance policy against ragging. Any concern or grievance can be reported confidentially to the Anti-Ragging Committee, Grievance Redressal Cell, Hostel Warden, or directly to the Principal's Office. Official committee contact numbers are displayed prominently on every block notice board.",
+    "source": "Anti-Ragging & Grievance Policy",
+    "last_updated": "2026-12-01"
+  },
+  {
+    "id": "FAQ-050",
+    "category": "General & Rules",
+    "question": "What are the contact details and working hours of the College Office?",
+    "alternate_phrasings": [
+      "college office timings and location",
+      "office contact number email",
+      "where is administrative office",
+      "కాలేజీ ఆఫీసు టైమింగ్స్ మరియు వివరాలు"
+    ],
+    "answer": "The Administrative Office is located in Block A, Ground Floor. It is open Monday to Saturday (except second Saturdays and public holidays) from 9:30 AM to 4:30 PM (lunch break: 1:00 PM to 1:45 PM). For official queries outside these FAQs, please visit the office counter directly or check the official college website for department phone numbers.",
+    "source": "Administrative Office SOP",
+    "last_updated": "2026-12-01"
+  }
+]

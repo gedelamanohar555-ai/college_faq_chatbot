@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Staff Admin - College FAQ Chatbot</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6fb;
+      color: #111827;
+    }
+    header {
+      background: #1e3a8a;
+      color: #fff;
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 12px;
+      font-size: 0.88rem;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 5px 10px;
+      border-radius: 7px;
+    }
+    .wrap { max-width: 1180px; margin: 20px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 18px; }
+    .flash {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+    .flash.success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .flash.error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat .num { font-size: 1.6rem; font-weight: 700; color: #1d4ed8; }
+    .stat .label { font-size: 0.82rem; color: #6b7280; margin-top: 2px; }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.82rem; font-weight: 600; margin: 8px 0 4px; color: #374151; }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .btn {
+      display: inline-block;
+      background: #1d4ed8;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn.secondary { background: #4b5563; }
+    .btn.danger { background: #dc2626; padding: 5px 10px; font-size: 0.8rem; }
+    .btn.small { padding: 5px 10px; font-size: 0.8rem; }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: top;
+    }
+    th { background: #f9fafb; font-weight: 600; color: #374151; }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge.warn { background: #fef3c7; color: #92400e; }
+    .badge.ok { background: #dcfce7; color: #166534; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>College FAQ Staff Admin Panel</h1>
+    <nav>
+      <a href="/">Student Chat Demo</a>
+      <a href="/admin/export/csv">Export CSV</a>
+      <a href="/admin/logout">Logout</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, msg in messages %}
+        <div class="flash {{ category }}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <section class="stats">
+      <div class="stat">
+        <div class="num">{{ all_count }}</div>
+        <div class="label">Official FAQs</div>
+      </div>
+      <div class="stat">
+        <div class="num">{{ total_helpful }}</div>
+        <div class="label">👍 Helpful Votes</div>
+      </div>
+      <div class="stat">
+        <div class="num">{{ total_not_helpful }}</div>
+        <div class="label">👎 Not Helpful Votes</div>
+      </div>
+      <div class="stat">
+        <div class="num">{{ unanswered|length }}</div>
+        <div class="label">Unanswered Queries</div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2 id="formHeading">Add / Update Official FAQ</h2>
+        <form method="post" action="/admin/faq/save" id="faqForm">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label for="f_id">FAQ ID (leave blank for auto)</label>
+              <input id="f_id" name="id" type="text" placeholder="e.g. FAQ-051" />
+            </div>
+            <div>
+              <label for="f_cat">Category</label>
+              <input id="f_cat" name="category" type="text" list="catList" value="General & Rules" required />
+              <datalist id="catList">
+                {% for c in categories %}
+                  <option value="{{ c }}"></option>
+                {% endfor %}
+              </datalist>
+            </div>
+          </div>
+
+          <label for="f_q">Official Question</label>
+          <input id="f_q" name="question" type="text" value="{{ prefill_question }}" required />
+
+          <label for="f_alts">Alternate Phrasings (English / Tenglish / Telugu, one per line)</label>
+          <textarea id="f_alts" name="alternate_phrasings" placeholder="fee last date eppudu&#10;సెమిస్టర్ ఫీజు చివరి తేదీ"></textarea>
+
+          <label for="f_a">Official Verified Answer</label>
+          <textarea id="f_a" name="answer" required></textarea>
+
+          <label for="f_src">Official Source Document</label>
+          <input id="f_src" name="source" type="text" placeholder="e.g. Accounts Office Circular" required />
+
+          <div style="margin-top: 12px; display:flex; gap:8px;">
+            <button type="submit" class="btn">Save Official FAQ</button>
+            <button type="button" class="btn secondary" onclick="resetForm()">Clear Form</button>
+          </div>
+        </form>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="card">
+          <h2>Bulk Update via CSV &amp; Index</h2>
+          <form method="post" action="/admin/import/csv" enctype="multipart/form-data">
+            <label for="csv_file">Upload CSV (columns: id, category, question, alternate_phrasings, answer, source)</label>
+            <input id="csv_file" name="csv_file" type="file" accept=".csv,text/csv" required />
+            <label style="font-weight:400; margin-top:8px;">
+              <input type="checkbox" name="replace" /> Replace all existing FAQs instead of merging
+            </label>
+            <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="submit" class="btn small">Import CSV</button>
+              <a href="/admin/export/csv" class="btn secondary small">Download Current CSV</a>
+            </div>
+          </form>
+          <hr style="border:none; border-top:1px solid #e5e7eb; margin:14px 0;" />
+          <form method="post" action="/admin/rebuild">
+            <button type="submit" class="btn small">Rebuild Embeddings Index Now</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Unanswered Queries (PII-scrubbed)</h2>
+          {% if unanswered %}
+            <table>
+              <thead><tr><th>Query</th><th>Hits</th><th>Action</th></tr></thead>
+              <tbody>
+                {% for u in unanswered[:10] %}
+                  <tr>
+                    <td>{{ u.query }}</td>
+                    <td>{{ u.count }}</td>
+                    <td class="actions">
+                      <a class="btn small" href="/admin?prefill={{ u.query|urlencode }}">Add FAQ</a>
+                      <form method="post" action="/admin/unanswered/dismiss" style="display:inline;">
+                        <input type="hidden" name="query" value="{{ u.query }}" />
+                        <button type="submit" class="btn secondary small">Dismiss</button>
+                      </form>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          {% else %}
+            <p style="color:#6b7280; font-size:0.86rem; margin:0;">No unanswered queries yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Official FAQ Library ({{ faqs|length }} shown{% if review_count %} &bull; {{ review_count }} flagged for review{% endif %})</h2>
+      <form class="toolbar" method="get" action="/admin">
+        <input type="text" name="q" value="{{ search_term }}" placeholder="Search questions, answers, Telugu phrases..." style="max-width:340px;" />
+        <select name="category" style="max-width:220px;">
+          <option value="">All Categories</option>
+          {% for c in categories %}
+            <option value="{{ c }}" {% if c == selected_cat %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="btn small">Filter</button>
+        <a href="/admin" class="btn secondary small">Reset</a>
+      </form>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Category</th>
+              <th>Question &amp; Source</th>
+              <th>Feedback</th>
+              <th>Updated</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for f in faqs %}
+              <tr>
+                <td><strong>{{ f.id }}</strong></td>
+                <td>{{ f.category }}</td>
+                <td>
+                  <div><strong>{{ f.question }}</strong></div>
+                  <div style="color:#6b7280; font-size:0.78rem; margin-top:3px;">Source: {{ f.source }}</div>
+                </td>
+                <td>
+                  👍 {{ f.helpful }} &nbsp; 👎 {{ f.not_helpful }}
+                  {% if f.needs_review %}
+                    <div><span class="badge warn">Needs Review</span></div>
+                  {% elif f.helpful_rate is not none and f.helpful_rate >= 70 %}
+                    <div><span class="badge ok">{{ f.helpful_rate }}% Helpful</span></div>
+                  {% endif %}
+                </td>
+                <td>{{ f.last_updated }}</td>
+                <td class="actions">
+                  <button
+                    type="button"
+                    class="btn small"
+                    data-faq='{{ f|tojson|forceescape }}'
+                    onclick="loadFaq(JSON.parse(this.dataset.faq))"
+                  >Edit</button>
+                  <form method="post" action="/admin/faq/delete/{{ f.id }}" onsubmit="return confirm('Delete {{ f.id }}?');">
+                    <button type="submit" class="btn danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function loadFaq(faq) {
+      document.getElementById("f_id").value = faq.id || "";
+      document.getElementById("f_cat").value = faq.category || "";
+      document.getElementById("f_q").value = faq.question || "";
+      document.getElementById("f_alts").value = (faq.alternate_phrasings || []).join("\n");
+      document.getElementById("f_a").value = faq.answer || "";
+      document.getElementById("f_src").value = faq.source || "";
+      document.getElementById("formHeading").textContent = "Editing " + faq.id;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function resetForm() {
+      document.getElementById("faqForm").reset();
+      document.getElementById("f_id").value = "";
+      document.getElementById("formHeading").textContent = "Add / Update Official FAQ";
+    }
+  </script>
+</body>
+</html>

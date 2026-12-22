@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Staff Login - College FAQ Admin</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6fb;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #fff;
+      padding: 28px;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e5e7eb;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.25rem; }
+    p { margin: 0 0 18px; color: #6b7280; font-size: 0.9rem; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+      font-size: 0.95rem;
+    }
+    button {
+      width: 100%;
+      background: #1d4ed8;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .err {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    a { display: inline-block; margin-top: 14px; font-size: 0.85rem; color: #1d4ed8; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Staff Admin Portal</h1>
+    <p>Sign in to update official college FAQ documents and review helpfulness feedback.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, msg in messages %}
+        <div class="err">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+    <form method="post">
+      <input type="password" name="password" placeholder="Staff Admin Password" required autofocus />
+      <button type="submit">Sign In</button>
+    </form>
+    <a href="/">&larr; Back to Student Chat</a>
+  </div>
+</body>
+</html>

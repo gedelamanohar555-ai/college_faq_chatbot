@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data/embeddings_cache.npz
+data/embeddings_meta.json
+data/feedback.json
+data/unanswered.json
+*.log

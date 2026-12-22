@@ -1,0 +1,51 @@
+"""Central configuration for the College FAQ Chatbot."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
+
+DATA_DIR = BASE_DIR / "data"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+FAQS_PATH = DATA_DIR / "faqs.json"
+CACHE_NPZ_PATH = DATA_DIR / "embeddings_cache.npz"
+CACHE_META_PATH = DATA_DIR / "embeddings_meta.json"
+FEEDBACK_PATH = DATA_DIR / "feedback.json"
+UNANSWERED_PATH = DATA_DIR / "unanswered.json"
+
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+STAFF_TELEGRAM_IDS = {
+    int(uid.strip())
+    for uid in os.getenv("STAFF_TELEGRAM_IDS", "").split(",")
+    if uid.strip().isdigit()
+}
+
+STAFF_ADMIN_PASSWORD = os.getenv("STAFF_ADMIN_PASSWORD", "admin123")
+FLASK_SECRET_KEY = os.getenv("FLASK_SECRET_KEY", "dev-secret-change-in-production")
+
+EMBEDDING_MODEL = os.getenv(
+    "EMBEDDING_MODEL",
+    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+)
+SIMILARITY_THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", "0.48"))
+LOG_UNANSWERED_QUERIES = os.getenv("LOG_UNANSWERED_QUERIES", "true").lower() in {
+    "1",
+    "true",
+    "yes",
+    "on",
+}
+
+ADMIN_HOST = os.getenv("ADMIN_HOST", "127.0.0.1")
+ADMIN_PORT = int(os.getenv("ADMIN_PORT", "5050"))
+
+FALLBACK_MESSAGE = "Please contact the office."
+PRIVACY_WARNING = (
+    "For your privacy, please do not share personal details such as Aadhaar numbers, "
+    "passwords, OTPs, bank details, or phone numbers. "
+    "This bot never asks for or stores personal information."
+)
